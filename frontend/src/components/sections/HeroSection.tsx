@@ -1,40 +1,48 @@
+import Link from "next/link";
 import React from "react";
 import { HeroConveyorAnimation } from "@/components/graphics/HeroConveyorAnimation";
-import { SplitButton } from "@/components/ui/SplitButton";
 
 export function HeroSection() {
   return (
     <section className="border-b border-[#eeeef0] bg-white">
       <div className="arche-rail-wrap">
-        <div className="arche-rail-inner arche-iso-grid-bg relative flex min-h-[600px] lg:min-h-[660px] flex-col justify-between overflow-hidden border-[#eeeef0]">
-          {/* Animated Isometric Conveyor Pipeline in main upper/center canvas */}
-          <div className="relative z-10 arche-content-pad pt-6 sm:pt-8">
-            <HeroConveyorAnimation />
-          </div>
+        <div className="arche-rail-inner arche-iso-grid-bg relative overflow-hidden border-[#eeeef0]">
+          <div className="arche-content-pad pt-10 pb-8 sm:pt-14 sm:pb-10">
+            {/* Centered Hero Text & Buttons ON TOP matching Aoutive reference */}
+            <div className="mx-auto max-w-2xl text-center space-y-4">
+              <h1 className="text-[34px] sm:text-[42px] lg:text-[48px] font-medium leading-[1.1] tracking-[-0.035em] text-[#1c1c1e]">
+                Build with clarity.
+                <br />
+                Make every decision count.
+              </h1>
 
-          {/* Bottom-left Hero Text & Bottom-right Split CTA fixed in Kairox Hero positions */}
-          <div className="relative z-10 border-t border-[#eeeef0]/80 arche-content-pad pt-8 pb-10 sm:pt-10 sm:pb-12">
-            <div className="flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
-              <div className="max-w-3xl space-y-4">
-                <h1 className="text-[34px] sm:text-[46px] lg:text-[56px] font-normal leading-[1.08] tracking-[-0.04em] text-[#1c1c1e]">
-                  Build with clarity.
-                  <br />
-                  Make every decision count.
-                </h1>
+              <p className="mx-auto max-w-lg text-[14px] sm:text-[15px] leading-[1.5] tracking-[-0.01em] text-[#1c1c1ea8]">
+                Research markets, validate assumptions, discover customers, and make better
+                decisions with an AI-powered co-founder built for founders.
+              </p>
 
-                <p className="arche-body max-w-lg text-[#1c1c1ea8]">
-                  Research markets, validate assumptions, discover customers, and make better
-                  decisions with an AI-powered co-founder built for founders.
-                </p>
-              </div>
-
-              <div className="shrink-0">
-                <SplitButton
+              <div className="flex flex-wrap items-center justify-center gap-3 pt-1">
+                <Link
                   href="/dashboard"
-                  label="Explore Arche"
-                  variant="dark-on-light"
-                />
+                  className="inline-flex h-10 items-center justify-center rounded-[6px] bg-[#1c1c1e] px-5 text-sm font-medium text-white transition-colors hover:bg-[#2a2a2d] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1c1c1e] focus-visible:ring-offset-2"
+                >
+                  Explore Arche
+                </Link>
+                <Link
+                  href="/book-a-demo"
+                  className="inline-flex h-10 items-center justify-center gap-2 rounded-[6px] border border-[#eeeef0] bg-white px-5 text-sm font-medium text-[#1c1c1ea8] transition-colors hover:border-[#cfcfd2] hover:text-[#1c1c1e] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1c1c1e] focus-visible:ring-offset-2"
+                >
+                  <svg width="10" height="10" viewBox="0 0 10 10" fill="currentColor" aria-hidden="true">
+                    <polygon points="2,1 9,5 2,9" />
+                  </svg>
+                  <span>Book a demo</span>
+                </Link>
               </div>
+            </div>
+
+            {/* Animated Isometric Conveyor Pipeline BELOW Hero text & CTA */}
+            <div className="mt-6 sm:mt-8">
+              <HeroConveyorAnimation />
             </div>
           </div>
         </div>
