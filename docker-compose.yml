@@ -1,0 +1,27 @@
+services:
+  backend:
+    build: ./backend
+    ports:
+      - "8000:8000"
+    environment:
+      - RESEARCH_PROVIDER=ollama
+      - OLLAMA_BASE_URL=http://host.docker.internal:11434
+      - OLLAMA_MODEL=qwen3:8b
+      - DECIDER_PROVIDER=openrouter_decisions
+      - OPENROUTER_DECIDER_MODEL=perplexity/pplx-decider-flash-v1.3:free
+      - OPENROUTER_API_KEY=${OPENROUTER_API_KEY:-}
+      - DECIDER_ALLOW_EXPLICIT_LOCAL_FALLBACK=false
+      - DECIDER_LOCAL_FALLBACK_MODEL=mistral:7b-instruct
+      - DEMO_MODE=true
+    volumes:
+      - ./backend/data:/app/data
+      - ./backend/uploads:/app/uploads
+
+  frontend:
+    build: ./frontend
+    ports:
+      - "3000:3000"
+    environment:
+      - NEXT_PUBLIC_API_URL=http://localhost:8000
+    depends_on:
+      - backend
