@@ -12,7 +12,6 @@ import { ProcessTimeline } from "@/components/sections/ProcessTimeline";
 import { ProductShowcase } from "@/components/sections/ProductShowcase";
 import { UseCaseCarousel } from "@/components/sections/UseCaseCarousel";
 import { WorkflowCards } from "@/components/sections/WorkflowCards";
-import { WorkflowConveyorSection } from "@/components/sections/WorkflowConveyorSection";
 
 export default function HomePage() {
   return (
@@ -21,7 +20,6 @@ export default function HomePage() {
       <main className="flex-1">
         <HeroSection />
         <LogoMarquee />
-        <WorkflowConveyorSection />
         <FounderProblem />
         <WorkflowCards />
         <ProductShowcase />
