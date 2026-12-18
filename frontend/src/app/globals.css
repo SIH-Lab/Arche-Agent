@@ -1,0 +1,112 @@
+@import "tailwindcss";
+
+:root {
+  --background: #ffffff;
+  --foreground: #09090b;
+  --surface: #fafafa;
+  --border: #e4e4e7;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+html,
+body {
+  background-color: #ffffff;
+  color: #1c1c1e;
+  font-family: var(--font-geist-sans), -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-feature-settings: "blwf", "cv03", "cv04", "cv09", "cv11";
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Subtle editorial dot-grid on white */
+.bg-editorial-grid {
+  background-color: #ffffff;
+  background-image: radial-gradient(#e4e4e7 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+
+/* Native <dialog> modal scroll containment (Modern Web Guidance) */
+dialog:modal {
+  overscroll-behavior: contain;
+  margin: auto;
+  padding: 0;
+  border: 1px solid #18181b;
+  border-radius: 0.75rem;
+  background: #ffffff;
+  color: #09090b;
+  max-width: 34rem;
+  width: calc(100% - 2rem);
+  box-shadow: 0 25px 50px -12px rgba(9, 9, 11, 0.25);
+}
+
+dialog::backdrop {
+  background: rgba(9, 9, 11, 0.55);
+  backdrop-filter: blur(3px);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+@keyframes archeFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes archePulseDot {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.45;
+    transform: scale(0.85);
+  }
+}
+
+/* Compositor-safe entrance animations respecting reduced motion */
+@media (prefers-reduced-motion: no-preference) {
+  .animate-enter {
+    animation: archeFadeUp 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  .animate-delay-1 {
+    animation-delay: 60ms;
+  }
+
+  .animate-delay-2 {
+    animation-delay: 120ms;
+  }
+
+  .animate-delay-3 {
+    animation-delay: 180ms;
+  }
+
+  .animate-pulse-dot {
+    animation: archePulseDot 2.2s ease-in-out infinite;
+  }
+
+  dialog[open] {
+    animation: archeFadeUp 0.24s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+}
+
+.card-bw {
+  background-color: #ffffff;
+  border: 1px solid #eeeef0;
+  border-radius: 0px;
+  transition: border-color 180ms ease, background-color 180ms ease;
+}
+
+.card-bw:hover {
+  border-color: #cfcfd2;
+}
