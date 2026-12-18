@@ -1,0 +1,25 @@
+CAMPUSWASH — SYNTHETIC SAMPLE PITCH & CUSTOMER NOTES
+[SYNTHETIC COMPETITION DATASET — All startup metrics, survey counts, and customer quotes below are synthetic sample data for demonstration and testing.]
+Tagline: Smart, affordable laundry pickup & delivery for college hostel students.
+
+1. THE PROBLEM
+College hostel students spend 3–4 hours every weekend washing, drying, and ironing clothes or dealing with unreliable local dhobis who lose clothes and miss delivery times. Existing app-based laundry services (like UrbanClap/UClean) charge ₹350–₹500 per load, which is too expensive for students.
+
+2. OUR SOLUTION
+CampusWash offers a ₹199/month student subscription for 4 weekly laundry pickups (up to 6 kg/week) with AI-assisted route batching across campus hostels and automated WhatsApp pickup reminders.
+
+3. KEY FOUNDER CLAIMS & ASSUMPTIONS
+- Claim 1: 80% of hostel students will pay ₹199/month for weekly laundry pickup.
+- Claim 2: Our unit cost per pickup (washing + folding + delivery rider) is ₹110/month per student, leaving an ₹89/month gross margin.
+- Claim 3: Local laundromats have 40% idle capacity on weekdays and will partner with us for ₹15/kg.
+- Claim 4: We can acquire 500 paying students in Month 1 using only campus ambassador word-of-mouth (zero paid ads).
+
+4. SYNTHETIC EARLY CUSTOMER SURVEY & INTERVIEW NOTES
+- Survey note (12 hostel friends, synthetic): 9 of 12 students said they wanted free trials, 4 explicitly stated ₹199/month felt high compared to ₹100 hostel washing machine access, and 0 students pre-paid when asked for an advance deposit.
+- Synthetic interview excerpt (Student B, Hostel Block A): "I would definitely try it if the first two weeks are free, because the hostel machine costs ₹30 per wash."
+- Note: Interest in a free trial does not prove willingness to pay ₹199/month.
+
+5. COMPETITORS & WORKAROUNDS
+- Local Hostel Dhobi: ₹100–₹150/month, inconsistent quality, no tracking, cash only.
+- UClean / LaundroKart: ₹350+/wash, targets working professionals, no student hostel subscription.
+- Hostel Washing Machines: ₹30–₹50/wash, long queues on Sunday evenings, students still have to dry and fold.
