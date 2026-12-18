@@ -26,9 +26,9 @@ export function HeroConveyorAnimation() {
   const skeletonSlabLayers = [8, 6, 4, 2];
 
   return (
-    <div className="relative mx-auto w-full max-w-[820px] select-none pt-1 pb-1">
+    <div className="relative mx-auto w-full max-w-[740px] select-none">
       <svg
-        viewBox="0 0 1040 480"
+        viewBox="0 0 1040 460"
         className="w-full h-auto overflow-visible"
         role="img"
         aria-label="Animated isometric Arche workflow pipeline: company sources entering the Arche engine cube and emerging as verified decision cards"
