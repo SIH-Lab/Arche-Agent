@@ -1,0 +1,439 @@
+/* Arche Public Site Design System & Architectural Grid Tokens */
+
+:root {
+  --arche-bg-light: #ffffff;
+  --arche-bg-soft: #f5f5f6;
+  --arche-bg-dark: #1c1c1e;
+  --arche-bg-dark-elevated: #212123;
+  --arche-dark-pill: rgba(255, 255, 255, 0.04);
+
+  --arche-ink: #1c1c1e;
+  --arche-ink-muted: rgba(28, 28, 30, 0.66);
+  --arche-ink-subtle: rgba(28, 28, 30, 0.40);
+  --arche-ink-hover: rgba(28, 28, 30, 0.80);
+
+  --arche-white: #ffffff;
+  --arche-white-muted: rgba(255, 255, 255, 0.70);
+  --arche-white-subtle: rgba(255, 255, 255, 0.45);
+
+  --arche-border-light: #eeeef0;
+  --arche-border-dark: rgba(255, 255, 255, 0.12);
+  --arche-border-muted: #cfcfd2;
+
+  --arche-copper: #b1715b;
+  --arche-ice: #9fd0de;
+
+  --arche-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+.arche-site {
+  font-family: var(--font-geist-sans), -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-feature-settings: "blwf", "cv03", "cv04", "cv09", "cv11";
+  -webkit-font-smoothing: antialiased;
+  background-color: var(--arche-bg-light);
+  color: var(--arche-ink);
+  overflow-x: clip;
+}
+
+.arche-mono {
+  font-family: var(--font-geist-mono), ui-monospace, SFMono-Regular, monospace;
+}
+
+/* Typographic Scale matching Kairox exact weights and proportions */
+.arche-h1 {
+  font-size: clamp(2.375rem, 4.45vw, 4rem);
+  font-weight: 400;
+  line-height: 1.08;
+  letter-spacing: -0.045em;
+}
+
+.arche-h2 {
+  font-size: clamp(1.875rem, 2.75vw, 2.5rem);
+  font-weight: 400;
+  line-height: 1.1;
+  letter-spacing: -0.035em;
+}
+
+.arche-h3 {
+  font-size: clamp(1.25rem, 1.55vw, 1.5rem);
+  font-weight: 400;
+  line-height: 1.2;
+  letter-spacing: -0.03em;
+}
+
+.arche-body {
+  font-size: 0.9375rem;
+  font-weight: 400;
+  line-height: 1.5;
+  letter-spacing: -0.01em;
+}
+
+.arche-body-medium {
+  font-size: 0.9375rem;
+  font-weight: 500;
+  line-height: 1.45;
+  letter-spacing: -0.01em;
+}
+
+.arche-nav-text {
+  font-size: 0.875rem;
+  font-weight: 400;
+  line-height: 1.5;
+  letter-spacing: -0.01em;
+}
+
+.arche-micro {
+  font-size: 0.6875rem;
+  font-weight: 500;
+  line-height: 1.25;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+/* Architectural 1360px Rail Container inside 1440px viewport (40px gutters) */
+.arche-rail-wrap {
+  width: 100%;
+  padding-inline: 40px;
+}
+
+.arche-rail-inner {
+  max-width: 1360px;
+  margin-inline: auto;
+  border-inline-width: 1px;
+  border-inline-style: solid;
+}
+
+.arche-content-pad {
+  padding-inline: 64px;
+}
+
+@media (max-width: 1024px) {
+  .arche-rail-wrap {
+    padding-inline: 24px;
+  }
+  .arche-content-pad {
+    padding-inline: 32px;
+  }
+}
+
+@media (max-width: 809px) {
+  .arche-rail-wrap {
+    padding-inline: 12px;
+  }
+  .arche-content-pad {
+    padding-inline: 20px;
+  }
+}
+
+/* Split Pill + Square Arrow CTA */
+.arche-split-cta {
+  display: inline-flex;
+  align-items: center;
+  height: 48px;
+  gap: 0;
+  cursor: pointer;
+  text-decoration: none;
+  outline: none;
+}
+
+.arche-split-cta .arche-split-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 48px;
+  padding-inline: 24px;
+  border-radius: 9999px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  transition: transform 250ms var(--arche-ease), background-color 220ms ease, opacity 220ms ease;
+}
+
+.arche-split-cta .arche-split-arrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 0px;
+  flex-shrink: 0;
+  transition: transform 250ms var(--arche-ease), background-color 220ms ease;
+}
+
+.arche-split-cta .arche-split-arrow svg {
+  transition: transform 250ms var(--arche-ease);
+}
+
+.arche-split-cta:hover .arche-split-arrow {
+  transform: translateX(-3px);
+}
+
+.arche-split-cta:hover .arche-split-arrow svg {
+  transform: translateX(2px);
+}
+
+.arche-split-cta:active .arche-split-pill,
+.arche-split-cta:active .arche-split-arrow {
+  transform: scale(0.985);
+}
+
+/* Diagonal Metallic CSS Fallback Backdrop */
+.arche-shader-fallback {
+  background-color: #0b0b0d;
+  background-image:
+    linear-gradient(
+      138deg,
+      #060608 0%,
+      #141213 18%,
+      rgba(177, 113, 91, 0.55) 29%,
+      rgba(255, 240, 232, 0.25) 34%,
+      #0d0e11 41%,
+      rgba(159, 208, 222, 0.42) 52%,
+      rgba(255, 255, 255, 0.28) 56%,
+      #111114 63%,
+      rgba(177, 113, 91, 0.45) 76%,
+      #08080a 92%
+    );
+}
+
+/* Infinite Logo & Capability Marquee */
+@keyframes arche-marquee-track {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.arche-marquee-viewport {
+  overflow: hidden;
+  mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+  -webkit-mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+}
+
+.arche-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: arche-marquee-track 34s linear infinite;
+}
+
+.arche-marquee-viewport:hover .arche-marquee-track {
+  animation-play-state: paused;
+}
+
+/* Isometric Workflow Card Micro-Animations */
+.arche-iso-stage .iso-float-target {
+  transition: transform 420ms var(--arche-ease), stroke 300ms ease, fill 300ms ease;
+}
+
+.arche-workflow-card:hover .arche-iso-stage .iso-drop {
+  transform: translateY(10px);
+}
+
+.arche-workflow-card:hover .arche-iso-stage .iso-lift {
+  transform: translateY(-7px);
+}
+
+.arche-workflow-card:hover .arche-iso-stage .iso-shift-right {
+  transform: translate(7px, -4px);
+}
+
+.arche-workflow-card:hover .arche-iso-stage .iso-accent-stroke {
+  stroke: #ffffff;
+}
+
+/* Continuous sequential animated stack highlight matching Kairox Problem section */
+@keyframes arche-stack-cycle-0 {
+  0%, 16% { transform: translateY(-6px); stroke: #1c1c1e; }
+  20%, 100% { transform: translateY(0); stroke: #dcdce0; }
+}
+@keyframes arche-stack-cycle-1 {
+  0%, 19% { transform: translateY(0); stroke: #dcdce0; }
+  20%, 36% { transform: translateY(-6px); stroke: #1c1c1e; }
+  40%, 100% { transform: translateY(0); stroke: #dcdce0; }
+}
+@keyframes arche-stack-cycle-2 {
+  0%, 39% { transform: translateY(0); stroke: #dcdce0; }
+  40%, 56% { transform: translateY(-6px); stroke: #1c1c1e; }
+  60%, 100% { transform: translateY(0); stroke: #dcdce0; }
+}
+@keyframes arche-stack-cycle-3 {
+  0%, 59% { transform: translateY(0); stroke: #dcdce0; }
+  60%, 76% { transform: translateY(-6px); stroke: #1c1c1e; }
+  80%, 100% { transform: translateY(0); stroke: #dcdce0; }
+}
+@keyframes arche-stack-cycle-4 {
+  0%, 79% { transform: translateY(0); stroke: #dcdce0; }
+  80%, 96% { transform: translateY(-6px); stroke: #1c1c1e; }
+  100% { transform: translateY(0); stroke: #dcdce0; }
+}
+
+.arche-stack-top {
+  transition: transform 350ms var(--arche-ease), stroke 350ms ease;
+}
+.arche-stack-top-0 { animation: arche-stack-cycle-0 6s ease-in-out infinite; }
+.arche-stack-top-1 { animation: arche-stack-cycle-1 6s ease-in-out infinite; }
+.arche-stack-top-2 { animation: arche-stack-cycle-2 6s ease-in-out infinite; }
+.arche-stack-top-3 { animation: arche-stack-cycle-3 6s ease-in-out infinite; }
+.arche-stack-top-4 { animation: arche-stack-cycle-4 6s ease-in-out infinite; }
+
+.arche-stack-top polygon {
+  stroke: inherit;
+}
+
+/* Faint isometric diamond grid pattern for Hero canvas matching Aoutive */
+.arche-iso-grid-bg {
+  background-color: #ffffff;
+  background-image:
+    linear-gradient(30deg, rgba(28, 28, 30, 0.04) 1px, transparent 1px),
+    linear-gradient(150deg, rgba(28, 28, 30, 0.04) 1px, transparent 1px);
+  background-size: 48px 28px;
+}
+
+/* 60fps Isometric Conveyor Animations */
+/* Left intake belt travels cleanly down-right (+0.866, +0.5) into the cube wall */
+@keyframes arche-in-glide {
+  0% {
+    opacity: 0;
+    transform: translate(-146px, -84px);
+  }
+  14% {
+    opacity: 1;
+  }
+  74% {
+    opacity: 1;
+  }
+  88%, 100% {
+    opacity: 0;
+    transform: translate(86px, 50px);
+  }
+}
+
+/* Right output lane glides steadily top-right -> bottom-left (-0.866, +0.5) over 9.6s */
+@keyframes arche-lane-card {
+  0% {
+    opacity: 0;
+    transform: translate(234px, -135px);
+  }
+  14% {
+    opacity: 0.55;
+    transform: translate(185px, -107px);
+  }
+  34% {
+    opacity: 1;
+    transform: translate(104px, -60px);
+  }
+  78% {
+    opacity: 1;
+    transform: translate(-69px, 40px);
+  }
+  96%, 100% {
+    opacity: 0;
+    transform: translate(-138px, 80px);
+  }
+}
+
+/* Crossfades wireframe loading card -> solid green-check card right as it crosses the laser ray */
+@keyframes arche-skeleton-fade {
+  0%, 26% { opacity: 1; }
+  36%, 100% { opacity: 0; }
+}
+
+@keyframes arche-verified-fade {
+  0%, 26% { opacity: 0; }
+  36%, 100% { opacity: 1; }
+}
+
+@keyframes arche-roller-pulse {
+  0%, 100% { opacity: 0.35; }
+  50% { opacity: 1; }
+}
+
+.arche-conveyor-in {
+  animation: arche-in-glide 7.2s linear infinite;
+  animation-fill-mode: both;
+}
+
+.arche-lane-item {
+  animation: arche-lane-card 9.6s linear infinite;
+  animation-fill-mode: both;
+}
+
+.arche-skeleton-layer {
+  animation: arche-skeleton-fade 9.6s linear infinite;
+  animation-fill-mode: both;
+}
+
+.arche-verified-layer {
+  animation: arche-verified-fade 9.6s linear infinite;
+  animation-fill-mode: both;
+}
+
+.arche-led-pulse {
+  animation: arche-roller-pulse 1.6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .arche-conveyor-in,
+  .arche-lane-item,
+  .arche-skeleton-layer,
+  .arche-verified-layer,
+  .arche-led-pulse,
+  .arche-stack-top {
+    animation: none !important;
+  }
+}
+
+/* Reveal Utility */
+.arche-reveal {
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 550ms var(--arche-ease), transform 550ms var(--arche-ease);
+}
+
+.arche-reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Accessible FAQ Accordion Disclosure */
+.arche-accordion-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 280ms var(--arche-ease);
+}
+
+.arche-accordion-panel[data-open="true"] {
+  grid-template-rows: 1fr;
+}
+
+.arche-accordion-inner {
+  overflow: hidden;
+}
+
+/* Reduced Motion Respect */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .arche-marquee-track {
+    animation: none;
+  }
+  .arche-reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .arche-split-cta .arche-split-arrow,
+  .arche-split-cta .arche-split-pill,
+  .arche-iso-stage .iso-float-target,
+  .arche-accordion-panel {
+    transition: none;
+  }
+}
